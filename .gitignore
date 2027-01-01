@@ -1,0 +1,44 @@
+# Commit the code that regenerates a file, not the file itself.
+
+# ---- Raw and intermediate data -------------------------------------------
+data/**
+!data/**/
+!data/**/.gitkeep
+
+dataset/*.bin
+
+# ---- Tokenized text (not needed for serving) -----------------------------
+tokenizer/tokenized/
+
+# ---- Model weights and training logs -------------------------------------
+# best.pt / last.pt carry optimizer state. Only model.pt is committed.
+checkpoints/*
+!checkpoints/model.pt
+
+# ---- Secrets -------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---- Python --------------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# ---- Logs and experiment tracking ----------------------------------------
+*.log
+wandb/
+runs/
+
+# ---- Deploy --------------------------------------------------------------
+.vercel/
+
+# ---- Notebook and editor noise -------------------------------------------
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

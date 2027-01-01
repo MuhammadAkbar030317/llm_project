@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{data/**,dataset/**,test/**,evaluation/**,tokenizer/tokenized/**}"
+    }
+  }
+}

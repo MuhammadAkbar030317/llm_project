@@ -1,0 +1,13 @@
+{
+  "vocab_size": 8000,
+  "eos_id": 0,
+  "dtype": "uint16",
+  "block_size": 256,
+  "seed": 1337,
+  "val_ratio": 0.01,
+  "n_docs_train": 684841,
+  "n_docs_val": 6917,
+  "n_tokens_train": 126089857,
+  "n_tokens_val": 1281817,
+  "created": "2026-12-24 11:01:28"
+}

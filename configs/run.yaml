@@ -1,0 +1,8 @@
+vocab_size: 8000      # Model tushunadigan tokenlar soni yani model next token prediction qilayotib shu 8000 ta token ichidan keyingi tikenni tanlaydi.
+block_size: 256       # context_size//Foydalanuvchi berishi mumkin bolgan max token yani shuncha token kirgaza oladi savol berayotib 256 juda kam lekin SLM ligi uchun yetarli.
+n_embd: 256           # width of the model// vector dimension --> yani bitta Token ID [0.1, -0.43, .....] mana shunday 256 ta son shu vektor ichiga kiradi
+n_layer: 12            # model chuqurligi 12 ta layerdan o'tadi inputimiz
+n_head: 4             # attention heads (256/ 4 = 64 per head) yani har bir layerda 
+dropout: 0.1          # bu yerda dropout LLM da ishlatilinmaydi lekin SLM da ishlatilinadi. LLM da weight_decay ishlatamiz
+ffn_mult: 4           # feed-forward is 4x wider than n_embd
+tie_weights: true     # output layer dan chiqqan javobni embedding qilib bersa user tushuna olmaydi shuni huddi inputdek so'z ko'rinishda berishi uchun "TRUE" beriladi "FALSE" bo'lsa shu bog'liqlik uzilib qoladi.

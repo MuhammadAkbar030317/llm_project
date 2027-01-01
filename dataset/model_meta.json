@@ -1,0 +1,20 @@
+{
+    "model_config": {
+        "vocab_size": 8000,
+        "block_size": 256,
+        "n_embd": 256,
+        "n_layer": 12,
+        "n_head": 4,
+        "dropout": 0.1,
+        "ffn_mult": 4,
+        "tie_weights": true
+    },
+    "model_info": {
+        "head_dim": 64,
+        "total_parameters": 11550720,
+        "non_embedding_parameters": 9437184,
+        "embedding_parameters": 2048000,
+        "position_parameters": 65536,
+        "estimated_training_memory_mb": 176.25
+    }
+}
