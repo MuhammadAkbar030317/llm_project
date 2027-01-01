@@ -1,10 +1,12 @@
 import torch
 import torch.nn.functional as F
 
+
 def apply_temperature(logits, temperature):
     if temperature <= 0:
         raise ValueError("temperature must be > 0 - use top_k=1 for greedy")
     return logits / temperature
+
 
 def top_k_filter(logits, k):
     if k is None or k <= 0 or k >= logits.size(-1):
@@ -12,6 +14,7 @@ def top_k_filter(logits, k):
     values, _ = torch.topk(logits, k)
     threshold = values[..., -1, None]
     return torch.where(logits < threshold, torch.full_like(logits, float("-inf")), logits)
+
 
 def top_p_filter(logits, p):
     if p is None or p >= 1.0:
@@ -38,6 +41,7 @@ def apply_repetition_penalty(logits, generated_ids, penalty):
     scores = logits[..., seen]
     logits[..., seen] = torch.where(scores > 0, scores / penalty, scores * penalty)
     return logits
+
 
 def sample_next_token(logits, generated_ids, temperature=0.8, top_k=50,
                        top_p=0.95, repetition_penalty=1.1):

@@ -120,6 +120,7 @@ class DataTokenizer:
         )
 
         print("Tokenizer loaded:", self.tokenizer_file)
+        return self.tokenizer
 
     def inspect_vocabulary(self):
 

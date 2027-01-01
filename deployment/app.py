@@ -1,23 +1,20 @@
 import os
 from pathlib import Path
-from fastapi.responses import FileResponse
+from fastapi import FastAPI
+
+app = FastAPI()
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from inference.engine import InferenceEngine
 
-CONFIG_PATH = Path(os.environ.get("CONFIG_PATH", "configs/run_01.yaml"))
-CHECKPOINT_PATH = Path(os.environ.get("CHECKPOINT_PATH", "checkpoints/model.pt"))
+CONFIG_PATH = Path(os.environ.get("CONFIG_PATH", "configs/run.yaml"))
+CHECKPOINT_PATH = Path(os.environ.get("CHECKPOINT_PATH", "checkpoints/best.pt"))
 TOKENIZER_PATH = Path(os.environ.get("TOKENIZER_PATH", "tokenizer/tokenizer.json"))
 
-app = FastAPI(title="Our LLM", description="A small pretrained language model.")
+app = FastAPI(title="Small LLM", description="A small pretrained language model.")
 
-# The UI is deployed separately (Vercel), the API separately (Railway) - two
-# different origins, so the browser's same-origin policy would block the
-# fetch() call from the UI without this. Wide open ("*") because this is a
-# small teaching demo with no auth or sensitive data, not because it's
-# generally the right default for a production API.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -71,11 +68,6 @@ def generate(req: GenerateRequest):
 def health():
     return {
         "status": "ok" if engine is not None else "loading",
-        "model": "our-llm",
+        "model": "small-llm",
         "device": str(engine.device) if engine is not None else None,
     }
-
-
-@app.get("/")
-def index():
-    return FileResponse("ui/index.html")

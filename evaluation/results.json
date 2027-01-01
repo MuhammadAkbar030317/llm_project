@@ -1,0 +1,45 @@
+{
+  "parameters": {
+    "total": 11591168
+  },
+  "dataset": {
+    "train_tokens": 126089857,
+    "val_tokens": 1281817,
+    "vocab_size": 8000
+  },
+  "loss": {
+    "train_sampled": 4.390017451882362,
+    "val_exact": 4.396485148300924,
+    "train_val_gap": 0.006467696418561708
+  },
+  "perplexity": {
+    "val": 81.16508348133907,
+    "random_baseline": 8000.0,
+    "bigram_baseline": 184.3126167213171,
+    "bits_per_byte_val": 1.5866196022588142
+  },
+  "generation_samples": [
+    {
+      "prompt": "Artificial intelligence will change the world because",
+      "temperature": 0.2,
+      "text": "Artificial intelligence will change the world because of the war , and the government 's government 's government 's government .",
+      "tokens_generated": 17,
+      "latency_ms": 1518.506299937144
+    },
+    {
+      "prompt": "Artificial intelligence will change the world because",
+      "temperature": 0.8,
+      "text": "Artificial intelligence will change the world because of the American War .",
+      "tokens_generated": 5,
+      "latency_ms": 251.25700002536178
+    },
+    {
+      "prompt": "Artificial intelligence will change the world because",
+      "temperature": 1.5,
+      "text": "Artificial intelligence will change the world because the country has a duration of prices .",
+      "tokens_generated": 10,
+      "latency_ms": 369.2350001074374
+    }
+  ],
+  "verdict": "train/val gap is small - not clearly overfitting yet"
+}

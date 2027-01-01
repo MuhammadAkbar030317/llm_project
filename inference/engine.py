@@ -21,8 +21,9 @@ class InferenceEngine:
         load_checkpoint(checkpoint_path, self.model, map_location=self.device)
         self.model.eval()
 
-        self.tokenizer = DataTokenizer().load(tokenizer_path)
-        self.eos_id = self.tokenizer.eos_id()
+        self.tokenizer = DataTokenizer().load_tokenizer()
+        # self.eos_id = self.tokenizer.eos_id()
+        self.eos_id = self.tokenizer.token_to_id("<eos>")
 
         print("Inference engine ready: {:,} parameters on {}".format(
             self.model.num_parameters(), self.device
@@ -31,11 +32,24 @@ class InferenceEngine:
     @torch.no_grad()
     def generate(self, prompt, max_tokens=50, temperature=0.8, top_k=50,
                  top_p=0.95, repetition_penalty=1.1):
+        """Returns (text, tokens_generated, latency_ms)."""
         start = time.perf_counter()
 
-        ids = self.tokenizer.encode(prompt)
+        # ids = self.tokenizer.encode(prompt)
+        # generated = list(ids)
+        # idx = torch.tensor([ids], device=self.device)
+
+        encoding = self.tokenizer.encode(prompt)
+
+        ids = encoding.ids
+
         generated = list(ids)
-        idx = torch.tensor([ids], device=self.device)
+
+        idx = torch.tensor(
+            [ids],
+            dtype=torch.long,
+            device=self.device
+        )
 
         for _ in range(max_tokens):
             idx_cond = idx[:, -self.config.block_size:]
@@ -60,11 +74,11 @@ class InferenceEngine:
         tokens_generated = len(generated) - len(ids)
         return text, tokens_generated, latency_ms
 
+
 CHECKPOINT_CANDIDATES = (Path("checkpoints/best.pt"), Path("checkpoints/model.pt"))
 
 
 def resolve_checkpoint(explicit=None):
-    """Return a checkpoint path that actually exists on this machine."""
     if explicit is not None:
         return Path(explicit)
 
@@ -83,7 +97,7 @@ def resolve_checkpoint(explicit=None):
 def default_engine():
     """Convenience constructor using the repo's standard file layout."""
     return InferenceEngine(
-        config_path=Path("configs/run_01.yaml"),
+        config_path=Path("configs/run.yaml"),
         checkpoint_path=resolve_checkpoint(),
         tokenizer_path=Path("tokenizer/tokenizer.json"),
     )

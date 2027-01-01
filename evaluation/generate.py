@@ -13,7 +13,7 @@ def main():
     parser.add_argument("--temperatures", type=float, nargs="+",
                          default=DEFAULT_TEMPERATURES)
     parser.add_argument("--checkpoint", type=Path, default=None)
-    parser.add_argument("--config", type=Path, default=Path("configs/run_01.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("configs/run.yaml"))
     parser.add_argument("--tokenizer", type=Path,
                          default=Path("tokenizer/tokenizer.json"))
     args = parser.parse_args()

@@ -18,7 +18,6 @@ class DatasetBuilder:
         self.seed = seed
 
     def split_documents(self, documents):
-        """Shuffle, then cut off a validation slice - at DOCUMENT level."""
         indices = list(range(len(documents)))
         random.Random(self.seed).shuffle(indices)
 
@@ -28,7 +27,6 @@ class DatasetBuilder:
         return train_docs, val_docs
 
     def encode_to_bin(self, documents, output_path):
-        """Encode documents into one flat binary file of token IDs."""
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
 

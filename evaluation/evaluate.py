@@ -1,11 +1,3 @@
-"""Lesson 11 - the full evaluation report: loss, baselines, generation, verdict.
-
-    python evaluation/evaluate.py
-
-Writes evaluation/results.json - the single source of truth for every number
-in your Lesson 11 report and your Lesson 12 demo.
-"""
-
 import json
 import sys
 from pathlib import Path
@@ -22,7 +14,7 @@ from evaluation.perplexity import (
 )
 from inference.engine import InferenceEngine, resolve_checkpoint
 
-CONFIG_PATH = Path("configs/run_01.yaml")
+CONFIG_PATH = Path("configs/run.yaml")
 TOKENIZER_PATH = Path("tokenizer/tokenizer.json")
 TRAIN_BIN = Path("dataset/train.bin")
 VAL_BIN = Path("dataset/val.bin")
